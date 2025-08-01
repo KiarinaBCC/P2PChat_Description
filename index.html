@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P2Pchat</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+        }
+        h1, h2, h3 {
+            font-weight: 600;
+            border-bottom: 1px solid #eaecef;
+            padding-bottom: 0.3em;
+        }
+        h1 {
+            font-size: 2em;
+        }
+        h2 {
+            font-size: 1.5em;
+        }
+        ul {
+            list-style: disc;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 0.5em;
+        }
+        p {
+            margin: 1em 0;
+        }
+        .highlight {
+            background-color: #f6f8fa;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            border: 1px solid #eaecef;
+            border-radius: 5px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #586069;
+        }
+        select {
+            padding: 5px;
+            font-size: 1em;
+            border: 1px solid #d1d5da;
+            border-radius: 3px;
+            background-color: #fafbfc;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <select id="languageSelect" onchange="changeLanguage()">
+            <option value="en" selected>English</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+            <option value="es">Español</option>
+            <option value="hi">हिन्दी</option>
+        </select>
+
+        <h1 id="title">Welcome to P2Pchat!</h1>
+        <h2 id="usage-title">How to Use</h2>
+        <p id="usage-step1">Open the site, enter your desired name, select your language, and press 'Start'.</p>
+        <p id="usage-step2">Then, send your generated PeerID to the person you want to chat with.</p>
+        <p id="usage-step3">Once the other person enters your PeerID and presses 'Start', the conversation will begin.</p>
+
+        <h2 id="notes-title">Notes</h2>
+        <ul>
+            <li id="note1">Unauthorized transfer, copying, or reproduction of the code is prohibited. To use the code, please contact <a href="https://note.com/gr3nja">Gr3nja</a>.</li>
+            <li id="note2">We are not responsible for any issues arising from the use of this site.</li>
+            <li id="note3">For bugs or errors on the site, please contact us <a href="https://note.com/gr3nja">here</a>.</li>
+        </ul>
+    </div>
+
+    <footer>
+        <p id="footer">&copy; 2025 Gr3nja P2P Chat. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                title: "Welcome to P2Pchat!",
+                usageTitle: "How to Use",
+                usageStep1: "Open the site, enter your desired name, select your language, and press 'Start'.",
+                usageStep2: "Then, send your generated PeerID to the person you want to chat with.",
+                usageStep3: "Once the other person enters your PeerID and presses 'Start', the conversation will begin.",
+                notesTitle: "Notes",
+                note1: "Unauthorized transfer, copying, or reproduction of the code is prohibited. To use the code, please contact <a href=\"https://note.com/gr3nja\">Gr3nja</a>.",
+                note2: "We are not responsible for any issues arising from the use of this site.",
+                note3: "For bugs or errors on the site, please contact us <a href=\"https://note.com/gr3nja\">here</a>.",
+                footer: "&copy; 2025 Gr3nja P2P Chat. All rights reserved."
+            },
+            ja: {
+                title: "P2Pchatへようこそ！",
+                usageTitle: "使い方",
+                usageStep1: "サイトを開いたら、使用したい名前を入力し、言語を設定して「開始」を押してください。",
+                usageStep2: "次に、生成されたあなたのPeerIDを会話したい相手に送信してください。",
+                usageStep3: "相手があなたのPeerIDを入力して「開始」を押すと、会話が始まります。",
+                notesTitle: "注意事項",
+                note1: "コードの無断転送、コピー、複製は禁止です。コードを使用したい場合は、<a href=\"https://note.com/gr3nja\">Gr3nja</a>にお問い合わせください。",
+                note2: "本サイトを使用して発生したトラブルについては、一切責任を負いません。",
+                note3: "サイトにバグやエラーが発生した場合は、<a href=\"https://note.com/gr3nja\">こちら</a>からお問い合わせください。",
+                footer: "&copy; 2025 Gr3nja P2P Chat. All rights reserved."
+            },
+            zh: {
+                title: "欢迎体验P2Pchat！",
+                usageTitle: "使用方法",
+                usageStep1: "打开网站，输入您想使用的名称，选择语言，然后点击“开始”。",
+                usageStep2: "然后，将生成的PeerID发送给您想聊天的对象。",
+                usageStep3: "当对方输入您的PeerID并点击“开始”后，即可开始对话。",
+                notesTitle: "注意事项",
+                note1: "禁止未经授权的代码传输、复制或复印。如需使用代码，请联系<a href=\"https://note.com/gr3nja\">Gr3nja</a>。",
+                note2: "我们对使用本网站所产生的任何问题概不负责。",
+                note3: "如网站出现错误或故障，请通过<a href=\"https://note.com/gr3nja\">此处</a>联系我们。",
+                footer: "&copy; 2025 Gr3nja P2P Chat. 保留所有权利。"
+            },
+            es: {
+                title: "¡Bienvenido a P2Pchat!",
+                usageTitle: "Cómo usar",
+                usageStep1: "Abre el sitio, ingresa el nombre que deseas usar, selecciona tu idioma y presiona 'Iniciar'.",
+                usageStep2: "Luego, envía tu PeerID generado a la persona con la que quieres chatear.",
+                usageStep3: "Cuando la otra persona ingrese tu PeerID y presione 'Iniciar', comenzará la conversación.",
+                notesTitle: "Notas",
+                note1: "Está prohibida la transferencia, copia o reproducción no autorizada del código. Para usar el código, contacta a <a href=\"https://note.com/gr3nja\">Gr3nja</a>.",
+                note2: "No nos responsabilizamos por los problemas derivados del uso de este sitio.",
+                note3: "Para errores o fallos en el sitio, contáctanos <a href=\"https://note.com/gr3nja\">aquí</a>.",
+                footer: "&copy; 2025 Gr3nja P2P Chat. Todos los derechos reservados."
+            },
+            hi: {
+                title: "P2Pchat में आपका स्वागत है!",
+                usageTitle: "उपयोग कैसे करें",
+                usageStep1: "साइट खोलें, अपनी पसंद का नाम दर्ज करें, अपनी भाषा चुनें और 'प्रारंभ' दबाएं।",
+                usageStep2: "फिर, उत्पन्न हुआ आपका PeerID उस व्यक्ति को भेजें जिसके साथ आप चैट करना चाहते हैं।",
+                usageStep3: "जब दूसरा व्यक्ति आपका PeerID दर्ज करके 'प्रारंभ' दबाता है, तो बातचीत शुरू हो जाएगी।",
+                notesTitle: "नोट्स",
+                note1: "कोड की अनधिकृत स्थानांतरण, कॉपी, या पुनरुत्पादन निषिद्ध है। कोड का उपयोग करने के लिए, कृपया <a href=\"https://note.com/gr3nja\">Gr3nja</a> से संपर्क करें।",
+                note2: "हम इस साइट के उपयोग से उत्पन्न होने वाली किसी भी समस्या के लिए जिम्मेदार नहीं हैं।",
+                note3: "साइट पर बग या त्रुटियों के लिए, कृपया <a href=\"https://note.com/gr3nja\">यहां</a> संपर्क करें।",
+                footer: "&copy; 2025 Gr3nja P2P Chat. सर्वाधिकार सुरक्षित।"
+            }
+        };
+
+        function changeLanguage() {
+            const selectedLang = document.getElementById('languageSelect').value;
+            const langData = translations[selectedLang];
+            document.getElementById('title').innerHTML = langData.title;
+            document.getElementById('usage-title').innerHTML = langData.usageTitle;
+            document.getElementById('usage-step1').innerHTML = langData.usageStep1;
+            document.getElementById('usage-step2').innerHTML = langData.usageStep2;
+            document.getElementById('usage-step3').innerHTML = langData.usageStep3;
+            document.getElementById('notes-title').innerHTML = langData.notesTitle;
+            document.getElementById('note1').innerHTML = langData.note1;
+            document.getElementById('note2').innerHTML = langData.note2;
+            document.getElementById('note3').innerHTML = langData.note3;
+            document.getElementById('footer').innerHTML = langData.footer;
+        }
+
+        // 初期言語を英語に設定
+        document.getElementById('languageSelect').value = 'en';
+        changeLanguage();
+    </script>
+</body>
+</html>
